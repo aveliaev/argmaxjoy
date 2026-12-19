@@ -25,9 +25,11 @@
 
   switch (routes[source[0]]) {
     case "channel":
+      globalThis.argmaxjoyRedirect = true;
       location.replace("https://t.me/argmaxjoy");
       break;
     case "chat":
+      globalThis.argmaxjoyRedirect = true;
       location.replace("https://t.me/lesha_hse");
       break;
     default:
