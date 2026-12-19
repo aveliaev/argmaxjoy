@@ -9,17 +9,44 @@ body,h1,h2,p{margin:0}button,input,select{font:inherit;color:inherit}button,a{to
 <style>
 html{background:#c9e6ff;color:#17283d}
 body{isolation:isolate}
-.sky,.grain{position:fixed;inset:0;pointer-events:none;z-index:-2}
-.sky{overflow:hidden;background:linear-gradient(125deg,#4c94f6,#fafaff 52%,#85e2ff)}
-.waves{position:absolute;width:110%;height:114%;inset:-7% -5%;filter:blur(clamp(19px,3.8vw,60px));transform:translateZ(0)}
-.grain{z-index:-1;opacity:.105;mix-blend-mode:soft-light}
-.tide,.veil{transform-origin:50% 50%;will-change:transform}
-.tide{animation:swell 19s ease-in-out infinite alternate}
-.veil{animation:drift 17s ease-in-out infinite alternate}
-@keyframes swell{0%{transform:translate(-3%,-1%) skewX(-5deg)}55%{transform:translate(1%,3%) skewX(5deg)}100%{transform:translate(6%,-5%) skewX(13deg)}}
-@keyframes drift{from{transform:translate(-4%,1%) rotate(-5deg)}to{transform:translate(3%,6%) rotate(9deg)}}
-@media(prefers-reduced-motion:reduce){.tide,.veil{animation:none}}
+.silk{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1;background:linear-gradient(132deg,#6aacff,#d6f1ff 32%,#fcfdff 52%,#b1e7ff 77%,#5797ff)}
+.silk::before,.silk::after{content:"";position:absolute;inset:-23%;will-change:transform;
+ --fade-x:linear-gradient(to right,transparent,#000 13%,#000 87%,transparent);
+ --fade-y:linear-gradient(to bottom,transparent,#000 13%,#000 87%,transparent);
+ -webkit-mask-image:var(--fade-x),var(--fade-y);-webkit-mask-composite:source-in;
+ mask-image:var(--fade-x),var(--fade-y);mask-composite:intersect
+}
+.silk::before{
+ background:radial-gradient(ellipse 43% 101% at 61% 42%,transparent 56%,#f2ffffa8 59%,#8de6ffb5 63%,#468bfa 73%,#1448c8 82%,#4fa5ff 94%,#d1ffff 101%,transparent 110%);
+ animation:currentA 7.6s cubic-bezier(.38,.19,.62,.81) infinite
+}
+.silk::after{
+ background:radial-gradient(ellipse 56% 82% at 38% 28%,transparent 54%,#ffffff95 58%,#83e3ffba 62%,#217ff8c7 71%,#1d4de4bd 78%,#a4f6ffba 86%,transparent 97%);
+ animation:currentB 6.4s cubic-bezier(.38,.19,.62,.81) infinite
+}
+@keyframes currentA{
+ 0%,100%{transform:translate(0,-8%) rotate(-12deg) scale(1.05,1.12)}
+ 25%{transform:translate(13%,1%) rotate(-28deg) scale(.94,1.14)}
+ 50%{transform:translate(0,10%) rotate(-16deg) scale(.99,1.07)}
+ 75%{transform:translate(-12%,1%) rotate(-4deg) scale(1.08,1.03)}
+}
+@keyframes currentB{
+ 0%,100%{transform:translate(8%,0) rotate(12deg) scale(1.12,1.07)}
+ 25%{transform:translate(-1%,-11%) rotate(2deg) scale(1.2,.98)}
+ 50%{transform:translate(-11%,0) rotate(14deg) scale(1,1.05)}
+ 75%{transform:translate(0,12%) rotate(22deg) scale(1.03,1.1)}
+}
+@media(prefers-reduced-motion:reduce){.silk:not(.play)::before,.silk:not(.play)::after{animation-play-state:paused}}
 
+.silk canvas{display:block;width:100%;height:100%;opacity:0}
+.silk.rendering canvas{opacity:1}
+.silk.rendering::before,.silk.rendering::after{display:none}
+.silk.paused::before,.silk.paused::after{animation-play-state:paused}
+#motion{left:-11px;right:auto;min-width:36px;width:36px;padding:0;justify-content:center}
+#motion svg{width:17px;height:17px}
+#motion:not(.resume) .play-icon,#motion.resume .pause-icon{display:none}
+@media(max-width:520px){#motion{left:-5px}}
+@media(max-width:365px){#motion{min-width:31px;width:31px}}
 body{display:grid;place-items:center;min-height:100vh;min-height:100svh;padding:max(22px,env(safe-area-inset-top)) 16px max(22px,env(safe-area-inset-bottom));font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 main{width:min(100%,500px);min-width:0;perspective:1600px;--r:34px;--space:clamp(20px,4.7vw,34px);--edge:1px solid #ffffffb8}
 .stage{display:grid;transform-style:preserve-3d;transition:transform .82s cubic-bezier(.22,.74,.19,1);position:relative}
@@ -72,30 +99,16 @@ h1.long{font-size:clamp(2.1rem,7vw,2.75rem)}
 @media(max-height:600px){.face{padding-block:16px 10px}.portrait{width:77px}.tools{margin-bottom:12px}.action{min-height:63px}.links{margin-top:17px;gap:9px}.qrPicture{width:155px}.reverse{gap:8px}.reverse h2{font-size:1.92rem}.flip{top:0}.tag,.flip{height:31px}}
 @media(prefers-reduced-motion:reduce){.stage,.action,.go{transition:none}}
 </style></head>
-<body><div class="sky" aria-hidden="true">
-<svg class="waves" width="100%" height="100%" viewBox="0 0 1200 860" preserveAspectRatio="none">
- <defs>
-   <linearGradient id="wash" x1=".03" y1=".24" x2=".95" y2=".84"><stop stop-color="#b9ddff"/><stop offset=".43" stop-color="#f8fcff"/><stop offset=".73" stop-color="#fff"/><stop offset="1" stop-color="#7addff"/></linearGradient>
-   <linearGradient id="sail" x1=".1" y1="0" x2=".92" y2="1"><stop stop-color="#538eff"/><stop offset=".25" stop-color="#173f95"/><stop offset=".53" stop-color="#062769"/><stop offset=".78" stop-color="#346ee4"/><stop offset="1" stop-color="#80dfff"/></linearGradient>
-   <linearGradient id="surf" x1=".22" y1=".85" x2=".84" y2=".16"><stop stop-color="#baeaff"/><stop offset=".44" stop-color="#3e9aff"/><stop offset=".75" stop-color="#83e6ff"/><stop offset="1" stop-color="#fff"/></linearGradient>
- </defs>
- <rect width="1200" height="860" fill="url(#wash)"/>
- <g class="tide"><path d="M75-250C-25 23-19 496 264 607C530 711 535 712 588 1060L754 1050C590 621 251 464 418 215C479 119 451-90 586-250Z" fill="url(#sail)"/>
- <path d="M158-80C69 227 100 429 257 564C-29 386 27 82 92-124Z" fill="#3267d7" opacity=".8"/>
- <path d="M-70 437C127 692 336 680 409 758S541 908 563 982H-90Z" fill="#5fafef"/>
- <path d="M-100 343C113 663 311 678 438 791C202 633 89 710-60 453Z" fill="white"/>
- </g>
- <g class="veil"><path d="M535 998C1003 789 594 475 1304 58L1305 1050Z" fill="url(#surf)"/>
- <path d="M1285 186C801 437 1002 839 502 929C944 703 687 393 1197 234Z" fill="#f3ffff"/>
- <path d="M1280 500C1086 635 970 828 766 958L1280 961Z" fill="#2663ce"/>
- <path d="M1234 583C1061 713 1092 813 958 963L1287 995Z" fill="#b9f4ff"/>
- </g>
-</svg></div>
-<svg aria-hidden="true" class="grain" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><filter id="silk"><feTurbulence type="fractalNoise" baseFrequency=".87" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#silk)"/></svg>
+<body>
+<div class="silk" aria-hidden="true"><canvas id="water"></canvas></div>
 <main>
 <div class="stage" id="stage">
   <section class="face front" id="front" aria-label="Визитка">
-    <div class="tools"><span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 19a3.6 3.6 0 1 1 1.06-7A5.2 5.2 0 0 1 15.8 13a3.1 3.1 0 0 1 .3 6Z"/><path d="M12.1 7.5a4 4 0 0 1 6.8 4.1M16 2v1.5m5 1-1 1M22 10h-1"/></svg><span id="greet">Привет!</span></span>
+    <div class="tools">
+      <button id="motion" class="flip" type="button" aria-label="Приостановить фон" title="Приостановить фон" hidden>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="play-icon" d="M7 4.9a1 1 0 0 1 1.53-.85l11.2 7.1a1 1 0 0 1 0 1.7l-11.2 7.1A1 1 0 0 1 7 19.1Z"/><g class="pause-icon"><rect x="6" y="5" width="4" height="14" rx="1.6"/><rect x="14" y="5" width="4" height="14" rx="1.6"/></g></svg>
+      </button>
+      <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 19a3.6 3.6 0 1 1 1.06-7A5.2 5.2 0 0 1 15.8 13a3.1 3.1 0 0 1 .3 6Z"/><path d="M12.1 7.5a4 4 0 0 1 6.8 4.1M16 2v1.5m5 1-1 1M22 10h-1"/></svg><span id="greet">Привет!</span></span>
     <button class="flip" id="turn" type="button" aria-label="Показать QR-код канала" title="Показать QR-код канала"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6.5" height="6.5" rx="1"/><rect x="14.5" y="3" width="6.5" height="6.5" rx="1"/><rect x="3" y="14.5" width="6.5" height="6.5" rx="1"/><path d="M14.5 14.5H17V17h4v4M14.5 19v2H17m4-6.5v.1"/></svg><span>QR</span></button></div>
     <div class="portrait"><svg class="monogram" aria-hidden="true" viewBox="0 0 120 120">
  <defs>
@@ -207,4 +220,5 @@ h1.long{font-size:clamp(2.1rem,7vw,2.75rem)}
   pic.src='./photo.webp'
 })()
 </script>
+<script defer src="./water.js"></script>
 </body></html>
