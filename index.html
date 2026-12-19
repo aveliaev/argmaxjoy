@@ -59,8 +59,9 @@ main{width:min(100%,500px);min-width:0;perspective:1600px;--r:34px;--space:clamp
 .tag,.flip{background:#ffffff85;border:1px solid #fff9;box-shadow:inset 0 1px 2px #fff9,0 3px 12px #2451850c;display:inline-flex;align-items:center;justify-content:center;border-radius:40px;line-height:1;font-size:.81rem;font-weight:500;gap:8px;white-space:nowrap;color:#384e67}
 .tag{padding:10px 15px;height:36px}.tag svg{width:18px;height:18px;stroke-width:1.55}.flip{height:36px;min-width:48px;position:absolute;right:-11px;top:-9px;gap:6px;padding:0 12px;font-size:.8rem}
 .flip:after{position:absolute;content:"";inset:-5px}.flip:hover{background:#fff;transform:translateY(-1px)}
-.portrait{width:clamp(100px,15.7svh,128px);aspect-ratio:1;border-radius:50%;padding:4px;background:linear-gradient(135deg,#fff,#edfaff9c,#fff);border:1px solid #fff;box-shadow:0 10px 24px -6px #11367435,0 1px 4px #14345815,inset 0 0 0 1px #fff6;display:block;flex-shrink:0}
-.portrait svg,.portrait img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 40%}
+.portrait{width:clamp(116px,17svh,148px);aspect-ratio:1;border-radius:50%;padding:4px;background:linear-gradient(135deg,#fff,#edfaff9c,#fff);border:1px solid #fff;box-shadow:0 10px 24px -6px #11367435,0 1px 4px #14345815,inset 0 0 0 1px #fff6;display:block;flex-shrink:0}
+.portrait .crop{display:block;width:100%;height:100%;overflow:hidden;position:relative;border-radius:50%;background:#dbebff}
+.portrait img{display:block;position:absolute;max-width:none;width:345%;height:auto;left:-172%;top:-13%}
 h1,.reverse h2{font-family:"Iowan Old Style","Baskerville","Times New Roman",serif;color:#12243a;font-size:clamp(2.6rem,10vw,3.55rem);font-weight:400;line-height:1.03;letter-spacing:-.043em;margin:19px 0 10px;overflow-wrap:anywhere;max-width:100%;text-wrap:balance}
 h1.long{font-size:clamp(2.1rem,7vw,2.75rem)}
 .bio{font-size:1.02rem;line-height:1.5;color:#3e526a;letter-spacing:-.015em;font-weight:400;text-wrap:balance}
@@ -95,8 +96,8 @@ h1.long{font-size:clamp(2.1rem,7vw,2.75rem)}
 #toast{position:fixed;z-index:5;left:50%;top:max(18px,env(safe-area-inset-top));transform:translateX(-50%);background:#13293fee;color:#fff;font-size:.94rem;border-radius:18px;max-width:92vw;width:max-content;padding:12px 19px;box-shadow:0 12px 40px #15395b2a;overflow-wrap:anywhere}
 @media(max-width:520px){main{--r:28px}.face{padding-top:25px;padding-bottom:19px}.tools{margin-bottom:21px}.flip{right:-5px;top:-5px}.action{padding:13px 15px;gap:12px;min-height:75px}.links{margin:26px 0 12px;gap:12px}.text b{font-size:1.04rem}.text span{font-size:.88rem}.bio{font-size:.98rem}.sharing button{padding-inline:12px;font-size:.85rem}.tag{font-size:.78rem}.reverse{gap:12px}}
 @media(max-width:365px){body{padding-inline:10px}main{--space:15px}.action{padding:10px;gap:10px}.symbol{width:36px;height:36px;border-radius:12px}.text b{font-size:.97rem}.go{width:25px;height:25px}.tag{padding-inline:10px}.bio{font-size:.9rem}.sharing button{padding-inline:8px;font-size:.79rem;gap:6px}.flip{padding:0 9px;min-width:36px}.flip span{display:none}}
-@media(max-height:710px){body{padding-block:14px}.face{padding-block:20px 14px}.tools{margin-bottom:15px}.links{margin:20px 0 7px}.portrait{width:95px}h1{font-size:2.6rem;margin:14px 0 7px}.action{min-height:70px;padding-block:10px}.reverse{gap:10px}.qrPicture{width:179px}}
-@media(max-height:600px){.face{padding-block:16px 10px}.portrait{width:77px}.tools{margin-bottom:12px}.action{min-height:63px}.links{margin-top:17px;gap:9px}.qrPicture{width:155px}.reverse{gap:8px}.reverse h2{font-size:1.92rem}.flip{top:0}.tag,.flip{height:31px}}
+@media(max-height:710px){body{padding-block:14px}.face{padding-block:20px 14px}.tools{margin-bottom:15px}.links{margin:20px 0 7px}.portrait{width:103px}h1{font-size:2.6rem;margin:14px 0 7px}.action{min-height:70px;padding-block:10px}.reverse{gap:10px}.qrPicture{width:179px}}
+@media(max-height:600px){.face{padding-block:16px 10px}.portrait{width:84px}.tools{margin-bottom:12px}.action{min-height:63px}.links{margin-top:17px;gap:9px}.qrPicture{width:155px}.reverse{gap:8px}.reverse h2{font-size:1.92rem}.flip{top:0}.tag,.flip{height:31px}}
 @media(prefers-reduced-motion:reduce){.stage,.action,.go{transition:none}}
 </style></head>
 <body>
@@ -110,17 +111,7 @@ h1.long{font-size:clamp(2.1rem,7vw,2.75rem)}
       </button>
       <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 19a3.6 3.6 0 1 1 1.06-7A5.2 5.2 0 0 1 15.8 13a3.1 3.1 0 0 1 .3 6Z"/><path d="M12.1 7.5a4 4 0 0 1 6.8 4.1M16 2v1.5m5 1-1 1M22 10h-1"/></svg><span id="greet">Привет!</span></span>
     <button class="flip" id="turn" type="button" aria-label="Показать QR-код канала" title="Показать QR-код канала"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6.5" height="6.5" rx="1"/><rect x="14.5" y="3" width="6.5" height="6.5" rx="1"/><rect x="3" y="14.5" width="6.5" height="6.5" rx="1"/><path d="M14.5 14.5H17V17h4v4M14.5 19v2H17m4-6.5v.1"/></svg><span>QR</span></button></div>
-    <div class="portrait"><svg class="monogram" aria-hidden="true" viewBox="0 0 120 120">
- <defs>
-  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#153873"/><stop offset=".54" stop-color="#3a78d4"/><stop offset="1" stop-color="#9ee6ff"/></linearGradient>
-  <radialGradient id="glimmer" cx=".2" cy=".2" r=".7"><stop stop-color="#81dfff"/><stop offset="1" stop-color="#1b60c5" stop-opacity="0"/></radialGradient>
- </defs>
- <circle cx="60" cy="60" r="60" fill="url(#blue)"/><circle cx="60" cy="60" r="60" fill="url(#glimmer)"/>
- <path d="M-1 98C13 90 23 95 36 99C69 111 92 90 122 39L122 125H-1Z" fill="#c1f3ff" opacity=".34"/>
- <path d="M-4 101C52 83 64 138 125 48" stroke="#fff" stroke-width="1" opacity=".45" fill="none"/>
- <path fill="white" fill-rule="evenodd" d="M61 27h2.3L84 82c1.4 3.4 3.3 4.3 7 4.7V88H66.8v-1.3c5.5-.2 8-1 6.3-5.8l-5-13.6H46.8l-4.1 11.2c-2.2 6 .9 7.5 7.4 8.2V88H30v-1.3c4.7-.7 6.5-2.8 8.6-8.3L59.5 30zM57.6 38.9 47.7 65h19.6Z"/>
- <path d="M86 20q.8 7.6 7.5 8.5Q86.7 29.5 86 37q-1-7.5-7.5-8.5Q85 27.3 86 20Z" fill="#fff"/>
-</svg></div>
+    <div class="portrait"><span class="crop"><img src="./photo.webp" fetchpriority="high" alt="Алексей с микрофоном"></span></div>
     <h1 class="">Алексей</h1>
     <p class="bio">Максимизирую функцию счастья</p>
     <div class="links">
@@ -196,28 +187,6 @@ h1.long{font-size:clamp(2.1rem,7vw,2.75rem)}
       try{await navigator.share({title:'Argmax joy',url})}catch(e){if(e.name!=='AbortError')await copy(url)}
     }
   }
-})()
-</script><style>
-.portrait .crop{width:100%;height:100%;overflow:hidden;position:relative;border-radius:50%;background:#dbebff}
-.portrait:has(.crop){width:clamp(116px,17svh,148px)}
-/* This wide photo has the speaker on the right. Square portraits are centered. */
-.portrait .wide img{width:274%;height:auto;max-width:none;position:absolute;left:-134%;top:0;border-radius:0}
-@media(max-height:710px){.portrait:has(.crop){width:103px}}
-@media(max-height:600px){.portrait:has(.crop){width:84px}}
-</style>
-<script>
-(function loadPortrait(){
-  const target=document.querySelector('.portrait')
-  const pic=new Image()
-  pic.alt='Алексей'
-  pic.onload=()=>{
-    if(!pic.naturalWidth||!pic.naturalHeight)return
-    const frame=document.createElement('div')
-    frame.className='crop'+(Math.abs(pic.naturalWidth/pic.naturalHeight-4/3)<0.02?' wide':'')
-    frame.appendChild(pic)
-    target.replaceChildren(frame)
-  }
-  pic.src='./photo.webp'
 })()
 </script>
 <script defer src="./water.js"></script>
