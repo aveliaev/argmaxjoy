@@ -8,7 +8,7 @@
   if (query.getAll("preview").includes("1")) return;
   const ids = query.getAll("from");
   const source = ids.length === 1 && /^(?:0[1-9]|10)$/.test(ids[0]) ? ids[0] : "direct";
-  const endpoint = "https://argmaxjoy-views.closedether2.chatgpt.site/view";
+  const endpoint = "https://d5d9deseg9ol1q0ilhpo.pzzsjmlr.apigw.yandexcloud.net/event";
 
   function viewKey() {
     if (crypto.randomUUID) return crypto.randomUUID();
@@ -24,9 +24,10 @@
       const response = await fetch(endpoint, {
         method: "POST", mode: "cors", credentials: "omit", referrerPolicy: "origin",
         headers: {"Content-Type": "text/plain;charset=UTF-8"},
+        signal: globalThis.AbortSignal?.timeout?.(retry ? 10000 : 20000),
         redirect: "error", keepalive: true, body
       });
-      if (response.status < 500) return;
+      if (response.status < 500 && response.status !== 429 && response.status !== 408) return;
     } catch {
       // Ошибка сети не должна мешать работе визитки.
     }
