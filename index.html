@@ -99,6 +99,62 @@ h1.long{font-size:clamp(2.1rem,7vw,2.75rem)}
 @media(max-height:710px){body{padding-block:14px}.face{padding-block:20px 14px}.tools{margin-bottom:15px}.links{margin:20px 0 7px}.portrait{width:103px}h1{font-size:2.6rem;margin:14px 0 7px}.action{min-height:70px;padding-block:10px}.reverse{gap:10px}.qrPicture{width:179px}}
 @media(max-height:600px){.face{padding-block:16px 10px}.portrait{width:84px}.tools{margin-bottom:12px}.action{min-height:63px}.links{margin-top:17px;gap:9px}.qrPicture{width:155px}.reverse{gap:8px}.reverse h2{font-size:1.92rem}.flip{top:0}.tag,.flip{height:31px}}
 @media(prefers-reduced-motion:reduce){.stage,.action,.go{transition:none}}
+/* The long side shares the page's scroll, leaving the contact side compact. */
+body{overflow-x:clip}
+.front .links{margin-bottom:13px}
+.ideas-open,.discuss{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:51px;border-radius:17px;font-size:1.02rem;line-height:1.25;font-weight:570;letter-spacing:-.02em;padding:11px 15px}
+.ideas-open{background:linear-gradient(112deg,#244d85,#153766 78%);color:white;box-shadow:0 6px 16px -8px #08285687,inset 0 1px 1px #ffffff42;transition:filter .2s,transform .2s}
+.ideas-open svg,.ideas-home svg,.ideas-footer svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ideas-open svg{color:#c3e6ff}
+.ideas-open:hover{filter:brightness(1.13)}
+.ideas-open:active{transform:scale(.985)}
+.front .direct{margin-top:7px}
+main.reading{width:min(100%,610px)}
+.stage.reading .front{align-self:start;pointer-events:none}
+.stage.reading .reverse,.stage.closing-ideas .reverse{visibility:hidden}
+.stage.closing-ideas .ideas{position:absolute;inset:0;overflow:hidden}
+.ideas{transform:rotateY(180deg) translateZ(.25px);text-align:left;align-items:stretch;color:#edf6ff;
+ background:radial-gradient(ellipse 75% 290px at 96% 0,#3878c788,transparent),linear-gradient(151deg,#112f56f7,#102846fa 58%,#183f6ef5);
+ border-color:#cfe9ff66;padding:22px clamp(23px,5vw,39px) 25px;box-shadow:0 22px 64px -23px #092b5a99,inset 0 1px 2px #cde8ff55}
+.ideas:before{opacity:.08}
+.ideas-head,.ideas-footer{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.ideas-head{margin:0 0 18px}
+.ideas-head span{font-size:.84rem;color:#cbe5ff;letter-spacing:.01em}
+.ideas-home{min-height:44px;display:inline-flex;align-items:center;gap:5px;font-size:.94rem;font-weight:510;color:#eaf6ff;white-space:nowrap;margin-left:-4px}
+.ideas-home:hover,.discuss:hover{filter:brightness(1.13);text-decoration:underline;text-underline-offset:4px}
+.ideas h2{font:400 clamp(1.95rem,8vw,3rem)/1.07 "Iowan Old Style",Baskerville,"Times New Roman",serif;letter-spacing:-.041em;color:white;text-wrap:balance;margin:0 0 11px}
+.ideas ol{margin:0;padding:0;list-style:none;counter-reset:idea}
+.ideas li{display:grid;grid-template-columns:2rem minmax(0,1fr);align-items:baseline;gap:10px;counter-increment:idea;padding:18px 0}
+.ideas li+li{border-top:1px solid #bddcff33}
+.ideas li::before{content:counter(idea,decimal-leading-zero);font:italic 1.28rem/1.2 "Iowan Old Style",Baskerville,"Times New Roman",serif;font-variant-numeric:tabular-nums;color:#94ceff}
+.ideas p{font-size:1.045rem;line-height:1.48;letter-spacing:-.01em;color:#e0edfc;overflow-wrap:break-word}
+.ideas strong{font-weight:630;color:white}
+.ideas em{font-style:normal;font-weight:680;letter-spacing:.03em}
+.ideas li:last-child{padding:19px 16px 21px;margin:6px -16px 0;background:linear-gradient(113deg,#ebf7ff,#c4e3ff);box-shadow:inset 0 1px #fff9;border-radius:19px}
+.ideas li:last-child::before{color:#28568b}
+.ideas li:last-child p{font:400 clamp(1.35rem,5.9vw,1.8rem)/1.17 "Iowan Old Style",Baskerville,"Times New Roman",serif;letter-spacing:-.021em;color:#112d50;text-wrap:balance}
+.ideas-footer{margin-top:21px}
+.discuss{width:auto;color:#f6fbff;background:#ffffff13;border:1px solid #ffffff50;min-height:44px;font-size:.95rem;gap:7px;border-radius:14px}
+@media(max-width:520px){
+ .ideas{padding:15px 21px 20px}
+ .ideas-head{margin-bottom:13px}
+ .ideas-head span{font-size:.78rem}
+ .ideas li{padding:16px 0;gap:7px;grid-template-columns:1.7rem minmax(0,1fr)}
+ .ideas li::before{font-size:1.14rem}
+ .ideas p{font-size:1rem}
+ .ideas li:last-child{margin-inline:-9px;padding:17px 9px 18px}
+ .ideas-footer{flex-wrap:wrap;gap:8px;margin-top:16px}
+ .discuss{font-size:.87rem;padding-inline:12px}
+ .front .links{margin-bottom:12px}
+}
+@media(max-height:710px){.front .links{margin-bottom:10px}.ideas-open{min-height:46px}.front .direct{margin-top:3px}}
+@media(max-height:600px){.front .links{margin-bottom:8px}.ideas-open{min-height:43px;padding-block:9px}.front .direct{min-height:36px}}
+@media(max-width:350px){
+ .ideas h2{font-size:clamp(1.62rem,8.75vw,1.9rem)}
+ .ideas-footer .discuss{width:100%}
+ .ideas-footer{justify-content:center;flex-direction:column-reverse}
+}
+@media(prefers-reduced-motion:reduce){.ideas-open{transition:none}}
 </style></head>
 <body>
 <div class="silk" aria-hidden="true"><canvas id="water"></canvas></div>
@@ -124,6 +180,9 @@ h1.long{font-size:clamp(2.1rem,7vw,2.75rem)}
       <span class="text"><b>Мой канал</b><span>@argmaxjoy</span></span>
       <span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg></span></a>
     </div>
+    <button class="ideas-open" id="show-ideas" type="button" aria-controls="proposals" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3M7 8h2m-2 4h3m-3 4h5"/><path d="m13 8 6-6 3 3-6 6-4 1z"/></svg>Мои идеи для ФКН
+    </button>
     <button type="button" class="direct copy" data-handle="@lesha_hse" aria-label="Скопировать ник @lesha_hse"><span>@lesha_hse</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="3"/><path d="M15.5 5.5V5a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2H6"/></svg></button>
   </section>
   <section class="face reverse" id="reverse" inert aria-hidden="true" aria-label="QR-код канала">
@@ -137,6 +196,26 @@ h1.long{font-size:clamp(2.1rem,7vw,2.75rem)}
       <button type="button" id="share" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M6 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/></svg>Поделиться</button>
     </div>
   </section>
+  <section class="face ideas" id="proposals" aria-labelledby="ideas-title" inert aria-hidden="true" hidden>
+    <div class="ideas-head">
+      <button class="ideas-home" type="button" id="ideas-return"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>К визитке</button>
+      <span>Студсовет · 2027</span>
+    </div>
+    <h2 id="ideas-title">Как улучшить ФКН</h2>
+    <ol role="list">
+      <li><p>У студсовета должна появиться <strong>стратегия на 2027 год</strong>, чтобы мы сами понимали, куда движемся, чего от нас ожидают студенты факультета и как мы можем этого добиться.</p></li>
+      <li><p>Сейчас у студентов много рутины, которую можно <strong>автоматизировать с помощью ИИ-агентов</strong> с минимальными затратами для факультета.</p></li>
+      <li><p>Вообще, мы же ФКН, поэтому у нас должен быть <strong><em>ЛУЧШИЙ</em> технологический студсовет в России</strong>.</p></li>
+      <li><p>Хочется <strong>больше коллабораций</strong> с другими факультетами, университетами, студенческими организациями и индустрией.</p></li>
+      <li><p>Мне кажется, что в эпоху ИИ особенно важно проводить больше мероприятий, на которых люди смогут <strong>знакомиться и общаться вживую</strong>.</p></li>
+      <li><p>Стоит <strong>вернуть негативные реакции</strong> в канал студсовета, чтобы понимать, что студенты думают о решениях.</p></li>
+      <li><p>И самое главное — студсовет должен строиться вокруг студентов.</p></li>
+    </ol>
+    <div class="ideas-footer">
+      <button class="ideas-home" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>К визитке</button>
+      <a class="discuss" href="https://t.me/lesha_hse" rel="noreferrer">Обсудить в Telegram<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg></a>
+    </div>
+  </section>
 </div>
 
 </main>
@@ -147,19 +226,60 @@ h1.long{font-size:clamp(2.1rem,7vw,2.75rem)}
   const hour=new Date().getHours()
   $('greet').textContent=hour<5?'Привет!':hour<12?'Доброе утро':hour<18?'Добрый день':'Добрый вечер'
   const stage=$('stage')
-  function turn(back) {
-    const leaving=back?$('front'):$('reverse')
-    const arriving=back?$('reverse'):$('front')
-    stage.classList.toggle('turned',back)
-    leaving.inert=true
-    leaving.setAttribute('aria-hidden','true')
-    arriving.inert=false
-    arriving.removeAttribute('aria-hidden')
-    $(back?'return':'turn').focus({preventScroll:true})
+  const main=stage.closest('main')
+  const panels={card:$('front'),qr:$('reverse'),ideas:$('proposals')}
+  let current='card', closingTimer
+  function renderSide(next,initial=false) {
+    if(next===current) return
+    const prev=current
+    current=next
+    const reading=next==='ideas'
+    if(initial) stage.style.transition='none'
+    clearTimeout(closingTimer)
+    const closing=prev==='ideas'&&next==='card'&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+    stage.classList.toggle('closing-ideas',closing)
+    panels.ideas.hidden=!(reading||closing)
+    if(closing) closingTimer=setTimeout(()=>{
+      panels.ideas.hidden=true
+      stage.classList.remove('closing-ideas')
+    },850)
+    main.classList.toggle('reading',reading)
+    stage.classList.toggle('reading',reading)
+    stage.classList.toggle('turned',next!=='card')
+    for(const [name,panel] of Object.entries(panels)){
+      panel.inert=name!==next
+      if(name===next) panel.removeAttribute('aria-hidden')
+      else panel.setAttribute('aria-hidden','true')
+    }
+    $('show-ideas').setAttribute('aria-expanded',String(reading))
+    document.title=reading?'Как улучшить ФКН · Алексей':'Алексей · Argmax joy'
+    if(!initial){
+      const target=next==='qr'?'return':reading?'ideas-return':prev==='qr'?'turn':'show-ideas'
+      $(target).focus({preventScroll:true})
+    }
+    window.scrollTo(0,0)
+    if(initial) requestAnimationFrame(()=>requestAnimationFrame(()=>stage.style.removeProperty('transition')))
   }
-  $('turn').onclick=()=>turn(true)
-  $('return').onclick=()=>turn(false)
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stage.classList.contains('turned'))turn(false)})
+  function showIdeas(){
+    history.pushState({cardIdeas:true},'',location.pathname+location.search+'#ideas')
+    renderSide('ideas')
+  }
+  function backToCard(){
+    if(current==='ideas'){
+      if(history.state?.cardIdeas){history.back();return}
+      history.replaceState(null,'',location.pathname+location.search)
+    }
+    renderSide('card')
+  }
+  function syncSide(){renderSide(location.hash==='#ideas'?'ideas':'card')}
+  $('turn').onclick=()=>renderSide('qr')
+  $('return').onclick=backToCard
+  $('show-ideas').onclick=showIdeas
+  for(const button of document.querySelectorAll('.ideas-home')) button.onclick=backToCard
+  window.addEventListener('popstate',syncSide)
+  window.addEventListener('hashchange',syncSide)
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&current!=='card')backToCard()})
+  if(location.hash==='#ideas') renderSide('ideas',true)
   let expiry
   function toast(msg,select=false) {
     const notice=$('toast')
